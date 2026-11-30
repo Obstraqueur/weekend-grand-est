@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retours du week-end — GBU Grand Est</title>
+<meta name="description" content="Résultats du questionnaire de satisfaction du week-end régional GBU Grand Est, 27–29 novembre 2026 à Metz.">
+<meta property="og:title" content="Retours du week-end · Rencontrer Jésus aujourd’hui ?">
+<meta property="og:description" content="Week-end régional GBU Grand Est · 27–29 novembre 2026 · Metz">
+<meta property="og:image" content="../assets/affiche.jpg">
+<link rel="icon" href="../assets/gbu-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{--wine:#7A1F2B;--wine-deep:#5C1520;--sand:#E7A24A;--dusk:#F3D6A8;--paper:#FAF3E8;--ink:#2A1714;--muted:#6E5A52;--line:#E6D6C2;--card:#FFFDF8;
+  --tb:#2F7D62;--b:#9CC9B4;--aa:#E7A24A;
+  --display:"Archivo","Arial Narrow",sans-serif;--body:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding-inline:20px}
+h1,h2{font-family:var(--display);font-weight:850;font-stretch:70%;color:var(--wine);margin:0;line-height:.9;text-transform:uppercase}
+.hero{background:linear-gradient(180deg,var(--dusk),var(--paper) 85%);padding-block:56px 40px}
+.eyebrow{font:700 15px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--wine);margin:0 0 14px}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.4rem)}
+.lead{font-size:19px;max-width:34em;margin:18px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-family:var(--display);font-weight:850;font-stretch:75%;font-size:2.4rem;line-height:1;color:var(--wine);font-variant-numeric:tabular-nums}
+.kpi span{font-size:15px;color:var(--muted)}
+section.block{padding-block:48px}
+section.block h2{font-size:clamp(2rem,4.6vw,2.8rem);margin-bottom:8px}
+.sub{color:var(--muted);font-size:16px;margin:0 0 22px}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:15px;color:var(--muted);margin-bottom:16px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rows{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:6px 18px;align-items:center}
+.row .t{font-weight:700}
+.row .t small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.bar{display:flex;height:30px;border-radius:8px;overflow:hidden;background:var(--line)}
+.bar span{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;min-width:0;white-space:nowrap;overflow:hidden}
+.bar .tb{background:var(--tb)}.bar .b{background:var(--b);color:var(--ink)}.bar .aa{background:var(--aa);color:var(--ink)}
+.quotes{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.quotes li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sand);border-radius:10px;padding:12px 16px;white-space:pre-line}
+.quotes li small{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--wine);margin-bottom:4px}
+.alt .quotes li{background:var(--paper)}
+.empty{color:var(--muted)}
+.note{color:var(--muted);font-size:15px;margin:18px 0 0}
+footer{background:var(--wine-deep);color:#f3e3d6;padding-block:28px;font-size:15px;text-align:center}
+@media (max-width:640px){.row{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.kpis .kpi:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Week-end régional GBU Grand Est · 27–29 novembre 2026 · Metz</p>
+    <h1>Vos retours sur le week-end</h1>
+    <p class="lead">Les résultats du questionnaire de satisfaction, anonyme. Merci à tous ceux qui ont pris le temps de répondre&nbsp;!</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Le programme</h2>
+    <p class="sub">Nombre de réponses pour chaque moment du week-end.</p>
+    <div class="legend"><span><i style="background:var(--tb)"></i>Très bien</span><span><i style="background:var(--b)"></i>Bien</span><span><i style="background:var(--aa)"></i>À améliorer</span></div>
+    <div class="rows" id="rows"></div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <h2>Les ateliers</h2>
+    <p class="sub">L'atelier suivi par chacun et l'avis donné.</p>
+    <div class="rows" id="ateliers"></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Ce qu'on peut améliorer</h2>
+    <p class="sub">Les remarques laissées avec « À améliorer ».</p>
+    <ul class="quotes" id="ameliorer"></ul>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <h2>Le week-end en général</h2>
+    <p class="sub">Vos mots.</p>
+    <ul class="quotes" id="general"></ul>
+    <p class="note" id="maj"></p>
+  </div>
+</section>
+</main>
+<footer>GBU Grand Est · Rencontrer Jésus aujourd’hui ?</footer>
+
+<script>
+// Réponses du questionnaire Jotform 263323027454048 (anonyme). Mis à jour par outils/maj_satisfaction.py
+const MAJ = "30 novembre 2026";
+const REPONSES = [{"vendredi": "Très bien", "dab": "Très bien", "pred_sam": "Bien", "pred_dim": "Très bien", "louange": "Très bien", "cuisine": "Très bien", "intensite": "Bien", "atelier": "Avancer dans les épreuves", "avis_atelier": "Bien", "remarques": {}, "general": ""}, {"vendredi": "Bien", "dab": "Très bien", "pred_sam": "Très bien", "pred_dim": "Très bien", "louange": "Bien", "cuisine": "Bien", "intensite": "Bien", "atelier": "Avancer avec Dieu grâce à la prière et la lecture de la Bible", "avis_atelier": "Très bien", "remarques": {}, "general": ""}, {"vendredi": "Bien", "dab": "Bien", "pred_sam": "À améliorer", "pred_dim": "À améliorer", "louange": "Bien", "cuisine": "Très bien", "intensite": "Très bien", "atelier": "Avancer dans les épreuves", "avis_atelier": "Bien", "remarques": {"pred_dim": "J’ai trouvé la prédication pas assez consistante"}, "general": ""}, {"vendredi": "Très bien", "dab": "Très bien", "pred_sam": "Bien", "pred_dim": "Bien", "louange": "Bien", "cuisine": "Très bien", "intensite": "Bien", "atelier": "Avancer dans les épreuves", "avis_atelier": "Bien", "remarques": {}, "general": "J'ai passé des moments très sympa à parler et jouer et se réjouir et apprendre avec tout le monde."}, {"vendredi": "Très bien", "dab": "Très bien", "pred_sam": "Bien", "pred_dim": "Bien", "louange": "Bien", "cuisine": "Très bien", "intensite": "Très bien", "atelier": "Avancer avec Dieu grâce à la prière et la lecture de la Bible", "avis_atelier": "Très bien", "remarques": {}, "general": "GÉNIAL, de belles rencontres"}, {"vendredi": "Très bien", "dab": "Très bien", "pred_sam": "Très bien", "pred_dim": "Très bien", "louange": "Très bien", "cuisine": "Très bien", "intensite": "Très bien", "atelier": "Choisir le pardon pour avancer", "avis_atelier": "Très bien", "remarques": {}, "general": "c'était juste génial 🫶🏻✨"}, {"vendredi": "Très bien", "dab": "Très bien", "pred_sam": "Bien", "pred_dim": "Bien", "louange": "À améliorer", "cuisine": "Très bien", "intensite": "Très bien", "atelier": "Choisir le pardon pour avancer", "avis_atelier": "Très bien", "remarques": {"louange": "Ensemble vraiment positif ! Des chants qui ne sont parfois pas connu de tous malheureusement, mais plutôt de l'équipe de louange qui a évidemment fait de son mieux ;). C'est une tâche difficile je le reconnais.\nPersonnellement, un petit nombre de chants m'ont gêné (exemple : \"Le surnaturel est activé...\"), car à mon avis et c'est purement personnel, l'on cherche plus trop à louer, mais plutôt à ressentir / capter une émotion"}, "general": "De belles rencontres et des moments édifiants à partager avec des frères er sœurs en Christ, quelle joie MERCI Seigneur !"}, {"vendredi": "Très bien", "dab": "Très bien", "pred_sam": "Très bien", "pred_dim": "Très bien", "louange": "Très bien", "cuisine": "Très bien", "intensite": "Très bien", "atelier": "Comment le célibat aide-t-il à cheminer avec Dieu ?", "avis_atelier": "Très bien", "remarques": {}, "general": ""}, {"vendredi": "Très bien", "dab": "Très bien", "pred_sam": "Très bien", "pred_dim": "Bien", "louange": "Très bien", "cuisine": "Très bien", "intensite": "Très bien", "atelier": "Avancer dans les épreuves", "avis_atelier": "Très bien", "remarques": {}, "general": ""}];
+
+const POINTS = [["vendredi","Commencer le vendredi soir"],["dab","DAB"],["pred_sam","Prédication du samedi"],["pred_dim","Prédication du dimanche"],["louange","Louange durant le week-end"],["cuisine","Cuisine"],["intensite","Intensité du programme"]];
+const ATELIERS = ["Choisir le pardon pour avancer","Servir Dieu : par où ou par quoi commencer ?","Avancer dans les épreuves","Comment le célibat aide-t-il à cheminer avec Dieu ?","Avancer avec Dieu grâce à la prière et la lecture de la Bible","La communion fraternelle est-elle une nécessité ou une option ?"];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const count = (list, key) => { const c = {tb:0,b:0,aa:0}; list.forEach(r => { const v = (r[key]||"").toLowerCase(); if (v.startsWith("très")) c.tb++; else if (v.startsWith("bien")) c.b++; else if (v.includes("améliorer")) c.aa++; }); return c; };
+const bar = c => { const n = c.tb + c.b + c.aa || 1; return `<div class="bar" role="img" aria-label="${c.tb} très bien, ${c.b} bien, ${c.aa} à améliorer">` +
+  [["tb",c.tb],["b",c.b],["aa",c.aa]].filter(x => x[1]).map(([k,v]) => `<span class="${k}" style="width:${v/n*100}%">${v}</span>`).join("") + `</div>`; };
+
+const N = REPONSES.length;
+let tb = 0, tot = 0;
+POINTS.forEach(([k]) => { const c = count(REPONSES, k); tb += c.tb; tot += c.tb + c.b + c.aa; });
+const tbP = tot ? Math.round(tb / tot * 100) : 0;
+const okP = tot ? Math.round(POINTS.reduce((s,[k]) => { const c = count(REPONSES,k); return s + c.tb + c.b; }, 0) / tot * 100) : 0;
+document.getElementById("kpis").innerHTML =
+  `<div class="kpi"><b>${N}</b><span>réponse${N > 1 ? "s" : ""}</span></div>` +
+  `<div class="kpi"><b>${tbP}&nbsp;%</b><span>de « Très bien »</span></div>` +
+  `<div class="kpi"><b>${okP}&nbsp;%</b><span>de « Très bien » ou « Bien »</span></div>`;
+
+document.getElementById("rows").innerHTML = POINTS.map(([k,t]) => `<div class="row"><div class="t">${esc(t)}</div>${bar(count(REPONSES,k))}</div>`).join("");
+
+document.getElementById("ateliers").innerHTML = ATELIERS.map(a => {
+  const l = REPONSES.filter(r => r.atelier === a);
+  return `<div class="row"><div class="t">${esc(a)}<small>${l.length ? l.length + " réponse" + (l.length > 1 ? "s" : "") : "pas de réponse"}</small></div>${l.length ? bar(count(l,"avis_atelier")) : '<div class="bar"></div>'}</div>`;
+}).join("");
+
+const titres = Object.fromEntries(POINTS.concat([["atelier","Atelier"]]));
+const am = [];
+REPONSES.forEach(r => Object.entries(r.remarques || {}).forEach(([k,v]) => { if ((v||"").trim()) am.push(`<li><small>${esc(titres[k]||k)}</small>${esc(v.trim())}</li>`); }));
+document.getElementById("ameliorer").innerHTML = am.join("") || '<li class="empty">Aucune remarque pour l’instant.</li>';
+const gen = REPONSES.map(r => (r.general||"").trim()).filter(Boolean);
+document.getElementById("general").innerHTML = gen.map(g => `<li>${esc(g)}</li>`).join("") || '<li class="empty">Aucune remarque pour l’instant.</li>';
+document.getElementById("maj").textContent = `${N} réponse${N > 1 ? "s" : ""} · mis à jour le ${MAJ}.`;
+</script>
+</body>
+</html>
