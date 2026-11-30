@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}.sbar{display:flex;height:26px;border-radius:7px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.sbar span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;min-width:0;overflow:hidden;white-space:nowrap}
+.sbar .tb{background:var(--new);color:#fff}.sbar .b{background:var(--new-soft);color:var(--ink)}.sbar .aa{background:var(--accent);color:#1b2433}
+.srows{display:grid;gap:10px}.srow{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:4px 14px;align-items:center;font-size:14px}
+.srow b{font-weight:600}.srow small{display:block;color:var(--muted);font-size:12px}
+.slegend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 0 12px}.slegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.squotes{list-style:none;margin:0;padding:0;display:grid;gap:8px}.squotes li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:8px 12px;font-size:14px;white-space:pre-line}.squotes li small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+@media (max-width:640px){.srow{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <title>Orga Week-end Régional</title>
@@ -351,6 +359,7 @@ textarea:focus{outline:2px solid var(--accent);border-color:transparent}
     <button type="button" class="tab" role="tab" id="t-logement" data-p="logement">Logement</button>
     <button type="button" class="tab" role="tab" id="t-budget" data-p="budget">Budget</button>
     <button type="button" class="tab" role="tab" id="t-ateliers" data-p="ateliers">Ateliers</button>
+    <button type="button" class="tab" role="tab" id="t-satisfaction" data-p="satisfaction">Satisfaction</button>
   </nav>
 
   <section id="p-brain" class="page" hidden>
@@ -515,6 +524,44 @@ textarea:focus{outline:2px solid var(--accent);border-color:transparent}
     </div>
   </section>
 
+  <section id="p-satisfaction" class="page" hidden>
+    <div class="phead"><div><h2>Satisfaction</h2><p class="muted" id="satSub"></p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="https://form.jotform.com/263323027454048" target="_blank" rel="noopener" style="background:var(--accent);border-color:var(--accent);color:#1b2433;text-decoration:none">Questionnaire ↗</a><a class="btn" href="https://www.jotform.com/inbox/263323027454048" target="_blank" rel="noopener">Réponses dans Jotform ↗</a></div></div>
+    <div class="kpis" id="satKpi"></div>
+    <div class="slegend"><span><i style="background:var(--new)"></i>Très bien</span><span><i style="background:var(--new-soft);border:1px solid var(--line)"></i>Bien</span><span><i style="background:var(--accent)"></i>À améliorer</span></div>
+    <div class="agrid">
+      <div><h3 class="bh" style="margin-top:0">Le programme</h3><div class="card srows" id="satRows"></div></div>
+      <div><h3 class="bh" style="margin-top:0">Les ateliers</h3><div class="card srows" id="satAt"></div></div>
+    </div>
+    <div class="agrid" style="margin-top:6px">
+      <div><h3 class="bh">À améliorer</h3><ul class="squotes" id="satAm"></ul></div>
+      <div><h3 class="bh">Le week-end en général</h3><ul class="squotes" id="satGen"></ul></div>
+    </div>
+  </section>
+<script>
+(function(){
+// Réponses du questionnaire de satisfaction (Jotform 263323027454048, anonyme). Mis à jour par outils/maj_satisfaction.py
+const MAJ = "30 novembre 2026";
+const REPONSES = [{"vendredi": "Très bien", "dab": "Très bien", "pred_sam": "Bien", "pred_dim": "Très bien", "louange": "Très bien", "cuisine": "Très bien", "intensite": "Bien", "atelier": "Avancer dans les épreuves", "avis_atelier": "Bien", "remarques": {}, "general": ""}, {"vendredi": "Bien", "dab": "Très bien", "pred_sam": "Très bien", "pred_dim": "Très bien", "louange": "Bien", "cuisine": "Bien", "intensite": "Bien", "atelier": "Avancer avec Dieu grâce à la prière et la lecture de la Bible", "avis_atelier": "Très bien", "remarques": {}, "general": ""}, {"vendredi": "Bien", "dab": "Bien", "pred_sam": "À améliorer", "pred_dim": "À améliorer", "louange": "Bien", "cuisine": "Très bien", "intensite": "Très bien", "atelier": "Avancer dans les épreuves", "avis_atelier": "Bien", "remarques": {"pred_dim": "J’ai trouvé la prédication pas assez consistante"}, "general": ""}, {"vendredi": "Très bien", "dab": "Très bien", "pred_sam": "Bien", "pred_dim": "Bien", "louange": "Bien", "cuisine": "Très bien", "intensite": "Bien", "atelier": "Avancer dans les épreuves", "avis_atelier": "Bien", "remarques": {}, "general": "J'ai passé des moments très sympa à parler et jouer et se réjouir et apprendre avec tout le monde."}, {"vendredi": "Très bien", "dab": "Très bien", "pred_sam": "Bien", "pred_dim": "Bien", "louange": "Bien", "cuisine": "Très bien", "intensite": "Très bien", "atelier": "Avancer avec Dieu grâce à la prière et la lecture de la Bible", "avis_atelier": "Très bien", "remarques": {}, "general": "GÉNIAL, de belles rencontres"}, {"vendredi": "Très bien", "dab": "Très bien", "pred_sam": "Très bien", "pred_dim": "Très bien", "louange": "Très bien", "cuisine": "Très bien", "intensite": "Très bien", "atelier": "Choisir le pardon pour avancer", "avis_atelier": "Très bien", "remarques": {}, "general": "c'était juste génial 🫶🏻✨"}, {"vendredi": "Très bien", "dab": "Très bien", "pred_sam": "Bien", "pred_dim": "Bien", "louange": "À améliorer", "cuisine": "Très bien", "intensite": "Très bien", "atelier": "Choisir le pardon pour avancer", "avis_atelier": "Très bien", "remarques": {"louange": "Ensemble vraiment positif ! Des chants qui ne sont parfois pas connu de tous malheureusement, mais plutôt de l'équipe de louange qui a évidemment fait de son mieux ;). C'est une tâche difficile je le reconnais.\nPersonnellement, un petit nombre de chants m'ont gêné (exemple : \"Le surnaturel est activé...\"), car à mon avis et c'est purement personnel, l'on cherche plus trop à louer, mais plutôt à ressentir / capter une émotion"}, "general": "De belles rencontres et des moments édifiants à partager avec des frères er sœurs en Christ, quelle joie MERCI Seigneur !"}, {"vendredi": "Très bien", "dab": "Très bien", "pred_sam": "Très bien", "pred_dim": "Très bien", "louange": "Très bien", "cuisine": "Très bien", "intensite": "Très bien", "atelier": "Comment le célibat aide-t-il à cheminer avec Dieu ?", "avis_atelier": "Très bien", "remarques": {}, "general": ""}, {"vendredi": "Très bien", "dab": "Très bien", "pred_sam": "Très bien", "pred_dim": "Bien", "louange": "Très bien", "cuisine": "Très bien", "intensite": "Très bien", "atelier": "Avancer dans les épreuves", "avis_atelier": "Très bien", "remarques": {}, "general": ""}];
+const POINTS=[["vendredi","Commencer le vendredi soir"],["dab","DAB"],["pred_sam","Prédication du samedi"],["pred_dim","Prédication du dimanche"],["louange","Louange durant le week-end"],["cuisine","Cuisine"],["intensite","Intensité du programme"]];
+const ATELIERS=["Choisir le pardon pour avancer","Servir Dieu : par où ou par quoi commencer ?","Avancer dans les épreuves","Comment le célibat aide-t-il à cheminer avec Dieu ?","Avancer avec Dieu grâce à la prière et la lecture de la Bible","La communion fraternelle est-elle une nécessité ou une option ?"];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cnt=(l,k)=>{const c={tb:0,b:0,aa:0};l.forEach(r=>{const v=(r[k]||"").toLowerCase();if(v.startsWith("très"))c.tb++;else if(v.startsWith("bien"))c.b++;else if(v.includes("améliorer"))c.aa++;});return c};
+const bar=c=>{const n=c.tb+c.b+c.aa||1;return '<div class="sbar" role="img" aria-label="'+c.tb+' très bien, '+c.b+' bien, '+c.aa+' à améliorer">'+[["tb",c.tb],["b",c.b],["aa",c.aa]].filter(x=>x[1]).map(([k,v])=>'<span class="'+k+'" style="width:'+(v/n*100)+'%">'+v+'</span>').join("")+'</div>'};
+const N=REPONSES.length;let tb=0,ok=0,aa=0,tot=0;
+POINTS.forEach(([k])=>{const c=cnt(REPONSES,k);tb+=c.tb;ok+=c.tb+c.b;aa+=c.aa;tot+=c.tb+c.b+c.aa});
+const pc=x=>tot?Math.round(x/tot*100)+"\u00a0%":"–";
+document.getElementById("satSub").textContent=N+" réponse"+(N>1?"s":"")+" au questionnaire anonyme · mis à jour le "+MAJ+".";
+document.getElementById("satKpi").innerHTML='<div class="kpi"><span>Réponses</span><b>'+N+'</b></div><div class="kpi good"><span>Très bien</span><b>'+pc(tb)+'</b></div><div class="kpi good"><span>Très bien ou bien</span><b>'+pc(ok)+'</b></div><div class="kpi"><span>À améliorer</span><b>'+pc(aa)+'</b></div>';
+document.getElementById("satRows").innerHTML=POINTS.map(([k,t])=>'<div class="srow"><b>'+esc(t)+'</b>'+bar(cnt(REPONSES,k))+'</div>').join("");
+document.getElementById("satAt").innerHTML=ATELIERS.map(a=>{const l=REPONSES.filter(r=>r.atelier===a);return '<div class="srow"><b>'+esc(a)+'<small>'+(l.length?l.length+" réponse"+(l.length>1?"s":""):"pas de réponse")+'</small></b>'+(l.length?bar(cnt(l,"avis_atelier")):'<div class="sbar"></div>')+'</div>'}).join("");
+const T=Object.fromEntries(POINTS.concat([["atelier","Atelier"]]));const am=[];
+REPONSES.forEach(r=>Object.entries(r.remarques||{}).forEach(([k,v])=>{if((v||"").trim())am.push('<li><small>'+esc(T[k]||k)+'</small>'+esc(v.trim())+'</li>')}));
+document.getElementById("satAm").innerHTML=am.join("")||'<li class="muted">Aucune remarque.</li>';
+const g=REPONSES.map(r=>(r.general||"").trim()).filter(Boolean);
+document.getElementById("satGen").innerHTML=g.map(x=>'<li>'+esc(x)+'</li>').join("")||'<li class="muted">Aucune remarque.</li>';
+})();
+</script>
   <div class="layout page" id="p-carte">
     <div class="map" id="map"><svg id="lines" aria-hidden="true"></svg><div class="center">Week-end<br>Grand Est</div></div>
     <aside class="panel" id="panel" aria-live="polite"></aside>
@@ -825,7 +872,7 @@ function renderBrain(){const B=S._brain||{};const items=Object.entries(B).filter
 (function(){const i=document.getElementById("brIn");i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();brAdd(i.value);i.value=""}});
   document.getElementById("brCopy").onclick=()=>{const B=S._brain||{};const by={};Object.values(B).forEach(v=>{(by[v.c]=by[v.c]||[]).push((v.d?"✓ ":"• ")+v.t)});
     const txt="Brainstorming call 24/11\n\n"+Object.entries(by).map(([c,l])=>c+"\n"+l.join("\n")).join("\n\n");navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>toastB("Liste copiée"),()=>{})}})();
-const PAGES=["brain","appel","carte","planning","taches","logement","budget","ateliers"];
+const PAGES=["brain","appel","carte","planning","taches","logement","budget","ateliers","satisfaction"];
 window.addEventListener("message",e=>{const h=e.data&&e.data.wePlanningHeight;if(h){const f=document.getElementById("planFrame");if(f&&e.source===f.contentWindow)f.style.height=Math.max(600,h+8)+"px"}});
 function showPage(id){
   if(!PAGES.includes(id)) id="carte"; curPage=id;
